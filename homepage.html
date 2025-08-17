@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الرئيسية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to right, #e2e0e6, #9578a3); 
+            color: white;
+            text-align: center;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .header {
+            width: 100%;
+            text-align: left;
+            background: linear-gradient(to right, #333333, #555555);
+            color: white;
+            padding: 50px 20px;
+            font-size: 36px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+        .header .button-container {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px; /* Space between buttons */
+        }
+        .header button {
+            padding: 10px 20px;
+            background-color: #8e44ad;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .header button:hover {
+            background-color: #7d3c94;
+        }
+        .main-content {
+            text-align: center;
+            padding: 50px 40px;
+            color: white;
+        }
+        .main-content h1 {
+            font-size: 30px; 
+            margin-bottom: 20px; 
+        }
+        .main-content h2 {
+            font-size: 60px; 
+            margin-bottom: 10px;
+        }
+        .main-content p {
+            font-size: 28px; 
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div> مدرسة بولس الرسول لاعداد خدام</div>
+        <div class="button-container">
+            <button onclick="window.location.href='عرض ملف الخادم.html'">عرض ملف الخادم</button>
+            <button onclick="window.location.href='اضافة خادم.html'">اضافة خادم</button>
+            <button onclick="window.location.href='تواصل معنا.html'">تواصل </button>
+            <button onclick="window.location.href='تسجيل الخروج.html'">تسجيل خروج</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h1>اهلا بيكم يا خدام المستقبل</h1>
+        <img src="chirch.jpeg" alt="كنيسة السيدة العزراء والقديس بولس الرسول" width="500" height="500">
+        <p></p>
+    </div>
+
+    <script>س
+        // Scroll effect for the header
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) { // Adjust the scroll value to your preference
+                header.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
+
+

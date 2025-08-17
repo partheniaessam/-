@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ادارة حساب الخادم</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to right, #b39ddb, #8e44ad);
+            color: white;
+            text-align: center;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .header {
+            width: 100%;
+            text-align: left;
+            background: linear-gradient(to right, #333333, #555555);
+            color: white;
+            padding: 50px 20px;
+            font-size: 36px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+        .header .button-container {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px; 
+        }
+        .header button {
+            padding: 10px 20px;
+            background-color: #8e44ad;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .header button:hover {
+            background-color: #7d3c94;
+        }
+        .main-content {
+            text-align: left;
+            padding: 50px 40px;
+            color: white;
+            width: 100%;
+            display: flex;
+            justify-content: space-between; 
+            gap: 4%; 
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 48%; 
+            max-width: 1000px; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .form-container h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .form-container label {
+            display: block;
+            font-size: 14px;
+            margin-top: 10px;
+            color: #333;
+        }
+        .form-container input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .form-container button {
+            width: 100%;
+            padding: 12px;
+            background-color: #8e44ad;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .form-container button:hover {
+            background-color: #7d3c94;
+        }
+
+       
+        .remove-container {
+            display: flex;
+            justify-content: center; 
+            width: 48%; 
+            max-width: 1000px; 
+        }
+
+
+        .remove-container .form-container {
+            background-color: white; 
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 0; 
+            height: auto; 
+            max-height: 400px; 
+        }
+
+        .remove-container .form-container form {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .remove-container .form-container label {
+            margin-bottom: 10px; 
+        }
+
+        .remove-container .form-container input,
+        .remove-container .form-container button {
+            margin-bottom: 
+        }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>ادارة حساب الخادم</div>
+        <div class="button-container">
+            <button onclick="window.location.href='homepage.html'">الصفحة الرئيسية</button>
+            <button onclick="window.location.href='view_students.html'">عرض حساب الخادم</button>
+            <button onclick="window.location.href='contact.html'">تواصل معنا</button>
+            <button onclick="window.location.href='logout.html'">تسجيل الخروج</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- Add Student Form -->
+        <div class="form-container">
+            <h2>اضافة خادم جديد</h2>
+            <form action="add_student_action.php" method="POST">
+                <label for="student-name">اسم الخادم</label>
+                <input type="text" id="student-name" name="student_name" required>
+
+                <label for="student-id">كود الخادم</label>
+                <input type="text" id="student-id" name="student_id" required>
+
+                <label for="completed-hours">الامتحنات المكتملة</label>
+                <input type="number" id="completed-hours" name="completed_hours" required>
+
+                <label for="cgpa">رقم التلفون</label>
+                <input type="text" id="cgpa" name="cgpa" required>
+
+                <label for="academic-year">سنة كام</label>
+                <input type="text" id="academic-year" name="academic_year" required>
+
+                <button type="submit">اضافة خادم</button>
+            </form>
+        </div>
+
+        <!-- Remove Student Form with a white background -->
+        <div class="remove-container">
+            <div class="form-container">
+                <h2>ازالة حساب الخادم</h2>
+                <form action="remove_student_action.php" method="POST">
+                    <label for="remove-student-id">كود الخادم</label>
+                    <input type="text" id="remove-student-id" name="remove-student" required>
+
+                    <button type="submit">ازالة</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/manage_student.js"></script>
+</body>
+</html>
+
